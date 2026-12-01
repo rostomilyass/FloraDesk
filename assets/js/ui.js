@@ -1,6 +1,4 @@
 export function clicke(){
-document.addEventListener("DOMContentLoaded", () => {
-
     const menuBtn = document.getElementById("menuBtn");
     const sidebar = document.getElementById("default-sidebar");
     const overlay = document.getElementById("sidebarOverlay");
@@ -40,5 +38,5 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 
-});
+
 }

@@ -17,4 +17,11 @@ export function Updatekpis(plants){
     quantite.textContent = totalSto
     valeur.textContent = `${totalInv} DH`
 }
-
+export function stockCritique(plants){
+    if (!criticStock) return; 
+            const critiques = plants.filter((e) => e.quantity <= 5);
+            criticStock.textContent = critiques.length > 0
+            ? `${critiques.length} plantes sont en état critique`
+            : "Aucune plante en stock critique. Tout est sous contrôle.";
+        
+}
