@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset = "UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>FloraDesk — Gestion de Pépinière & Météo Agricole</title>
+    <meta name="description" content="FloraDesk le site où vous pouvais gerer votre Pépinière depuis partout.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style type="text/tailwindcss">
+    @theme {
+      --color-bone: #E4E4DE;
+      --color-lichen: #C4C5BA;
+      --color-moss: #595F39;
+      --color-forest: #1e2619;
+      --color-forest-hi: #2B3524;
+      --color-seed: #D39A2F;
+      --color-seed-dark: #8A6414;
+      --color-ink: #1B1B1B;
+      --color-paper: #F1F1EC;
+      --font-display: "Fraunces", Georgia, serif;
+      --font-body: "Instrument Sans", system-ui, sans-serif;
+      
+    }
+    </style>
+</head>    
+<body class = "bg-bone text-ink antialiased font-body">
+    <button
+    id="menuBtn"
+    type="button"
+    class="fixed top-4 left-4 z-50 p-2 rounded-lg bg-forest text-bone md:hidden"
+    aria-label="Ouvrir le menu"
+    aria-expanded="false"
+    aria-controls="default-sidebar"
+    >
+        <svg
+        class="w-6 h-6"
+        xmlns="http://www.w3.org/2000/svg"
+        width="24"
+        height="24"
+        fill="none"
+        viewBox="0 0 24 24"
+        >
+        <path
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M4 6h16M4 12h16M4 18h16"
+        />
+    </svg>
+    </button>
+    <div
+    id="sidebarOverlay"
+    class="fixed inset-0 z-30 bg-black/50 hidden md:hidden"
+    ></div>    
+        <aside id="default-sidebar" class="fixed top-0 left-0 z-40 w-64 h-full transition-transform -translate-x-full sm:translate-x-0 bg-forest text-bone flex flex-col" aria-label="Sidebar">
+            <div class="px-6 pb-6 pt-8">
+                <a href="index.html" class="font-display flex items-center text-3xl tracking-tight ">
+                    <img src="assets/images/floradesk_sprout_icon.svg" alt ="logo du site" class="w-10 h-10 ">
+                    <div>
+                        <span>Flora</span>
+                        <span class="text-seed">Desk</span>
+                    </div>
+                </a>
+                <p class="mt-1 text-sm text-lichen/80">Gestion de Pépinière & Météo Agricole.</p>
+            </div>               
+
+            <nav class = "px-3 flex-1 ">  
+                <ul class="space-y-1 font-medium">
+                    <li>
+                        <a href="index.html" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 text-paper rounded-lg bg-forest-hi">
+                        <svg class="w-5 h-5 transition duration-75 group-hover:text-fg-brand" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6.025A7.5 7.5 0 1 0 17.975 14H10V6.025Z"/><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.5 3c-.169 0-.334.014-.5.025V11h7.975c.011-.166.025-.331.025-.5A7.5 7.5 0 0 0 13.5 3Z"/></svg>
+                        <span class="ms-3">Dashboard</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="meteo.html" class="flex items-center gap-3 px-3 py-2.5 min-h-11 rounded-lg text-lichen hover:bg-forest-hi hover:text-paper focus-visible:bg-forest-hi focus-visible:text-paper">
+                        <svg class="shrink-0 w-5 h-5 transition duration-75 group-hover:text-fg-brand" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v2m0 14v2M5.64 5.64l1.42 1.42m9.88 9.88 1.42 1.42M3 12h2m14 0h2M5.64 18.36l1.42-1.42m9.88-9.88 1.42-1.42M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z"/></svg>
+                        <span class="flex-1 ms-3 whitespace-nowrap text-text">Meteo</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="plantes.html" class="flex items-center gap-3 px-3 py-2.5 min-h-11 rounded-lg text-lichen hover:bg-forest-hi hover:text-paper focus-visible:bg-forest-hi focus-visible:text-paper">
+                        <svg class="shrink-0 w-5 h-5 transition duration-75 group-hover:text-fg-brand" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 21v-9m0 4c-5 0-8-3-8-8 5 0 8 3 8 8Zm0-4c0-5 3-8 8-8 0 5-3 8-8 8Z"/></svg>
+                        <span class="flex-1 ms-3 whitespace-nowrap text-text">Plantes</span>
+                        </a>
+                    </li>
+                    
+                </ul>
+            </nav>
+        </aside>
+    <main id="main" class = "sm:ml-64 pt-16 sm:pt-8 ">
+        <header class="px-6 sm:px-8">
+            <h1 class="font-display text-seed-dark text-3xl sm:text-4xl">Tableau de bord</h1>
+        </header>
+        <hr class="border-t-2 border-seed mt-4">
+        <div class="flex flex-col gap-8 p-6 sm:p-8">
+            <ul class = "kpis grid gap-5 sm:grid-cols-3" aria-label="Indicateurs clés">
+                <li class="kpi flex items-center gap-5 rounded-xs border border-ink p-6">
+                    <svg class="w-8 h-8 shrink-0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 21v-9m0 4c-5 0-8-3-8-8 5 0 8 3 8 8Zm0-4c0-5 3-8 8-8 0 5-3 8-8 8Z"/></svg>
+                    <div >
+                        <p class="text-sm font-semibold text-moss">Références</p>
+                        <p id="kpi-references" class="font-display text-3xl">-</p>
+                    </div>
+                </li>
+                <li class="kpi flex items-center gap-5 rounded-xs border border-ink p-6">
+                    <svg class="w-8 h-8 shrink-0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m3 7 9-4 9 4-9 4-9-4Zm0 0v10l9 4 9-4V7m-9 4v10m-4.5-12 9-4"/></svg>
+                    <div >
+                        <p class="text-sm font-semibold text-moss">Qté totale</p>
+                        <p id="kpi-quantity" class="font-display text-3xl">-</p>
+                    </div>
+                </li>
+                <li class="kpi flex items-center gap-5 rounded-xs border border-ink p-6">
+                    <svg class=" w-8 h-8 shrink-0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6c-3.3 0-6 1.3-6 3s2.7 3 6 3 6-1.3 6-3-2.7-3-6-3Zm-6 3v6c0 1.7 2.7 3 6 3s6-1.3 6-3V9m-12 3c0 1.7 2.7 3 6 3s6-1.3 6-3m-12 0v3c0 1.7 2.7 3 6 3m6-3v-3"/></svg>
+                    <div >
+                        <p class="font-semibold text-moss text-sm">Valeur totale</p>
+                        <p id="kpi-value" class="font-display text-3xl">-</p>
+                    </div>
+                </li>
+            </ul>
+            <section class="grid gap-6 justify-center lg:grid-cols-[3fr_2fr]">
+                <article class="rounded-xs border border-ink p-6" aria-labelledby="critical-title">
+                    <h2 id="critical-title" class="font-display text-2xl">Stock critique</h2>
+                    <p class="mt-1 text-sm text-moss">Plantes dont la quantité est de 5 unités ou moins.</p>
+                     <ul id="critical-list" class="mt-4 divide-y divide-lichen" >
+                        
+                    </ul>
+                    <p id="critical-empty" class="mt-4 text-sm">Aucune plante en stock critique. Tout est sous controle.</p>
+                    <a href="plantes.html" class="mt-4 inline-flex items-center min-h-11 font-semibold underline underline-offset-4 hover:text-moss">Voir toutes les plantes</a>
+                </article>
+                 <article class="rounded-xs border border-ink p-6" aria-labelledby="weather-title">
+                    <h2 id="weather-title" class="font-display text-2xl">Météo de la pépinière</h2>
+                    <p id="weather-city" class="mt-1 text-sm text-moss">Ville : —</p>
+
+                    <div id="weather-card" class="mt-4">
+                        <p id="weather-temp" class="font-display text-5xl">— °C</p>
+                        <dl class="mt-3 grid grid-cols-2 gap-3 text-sm">
+                            <div>
+                                <dt class="text-moss">Vent</dt>
+                                <dd id="weather-wind" class="font-semibold">— km/h</dd>
+                            </div>
+                            <div>
+                                <dt class="text-moss">Précipitations</dt>
+                                <dd id="weather-rain" class="font-semibold">— mm</dd>
+                            </div>
+                        </dl>
+                        <p id="weather-advice" class="mt-4 rounded-xs bg-forest px-4 py-3 text-sm font-semibold text-paper">Choisissez une ville pour obtenir un conseil d'entretien.</p>
+                    </div>
+
+                    <a href="meteo.html" class="mt-4 inline-flex items-center min-h-11 font-semibold underline underline-offset-4 hover:text-moss">Changer de ville</a>
+                 </article>
+            </section>
+        </div>    
+    </main>
+    <script type="module" src="assets/js/main.js"></script>
+</body>
+</html>
+    
