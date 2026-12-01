@@ -11,3 +11,13 @@ if(plants) {
 }
 clicke()
 
+const search = document.getElementById("search")
+
+if (search) {
+    search.addEventListener("input", () => {
+        const text = search.value.toLowerCase()
+        const result = plants.filter((p) => p.name.toLowerCase().includes(text)|| p.scientificName.toLowerCase().includes(text))
+        renderPlants(result)
+    })
+}
+
