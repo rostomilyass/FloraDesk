@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="220" viewBox="0 0 1200 220" role="img" aria-labelledby="title desc">
+  <title id="title">FloraDesk</title>
+  <desc id="desc">FloraDesk — Gestion de Pépinière &amp; Météo Agricole</desc>
+  <g transform="translate(10 8)">
+    <!-- Seedling leaves -->
+    <path d="M88 119 C53 112 22 83 19 42 C53 42 87 60 101 91 C106 102 104 112 100 124 Z" fill="#07552F"/>
+    <path d="M102 117 C96 73 112 26 169 2 C179 48 157 91 120 117 C113 122 107 122 102 117 Z" fill="#58A83D"/>
+    <path d="M83 141 C54 135 25 145 8 170 C37 186 67 178 87 151 Z" fill="#65B642"/>
+    <!-- Stem -->
+    <path d="M101 139 C100 113 91 91 75 73 M101 139 C111 105 128 75 146 49" fill="none" stroke="#07552F" stroke-width="5" stroke-linecap="round"/>
+    <!-- Soil bands -->
+    <path d="M100 151 C127 133 163 124 198 124 C192 140 177 151 155 160 L115 178 C99 184 87 175 100 151 Z" fill="#4B3022"/>
+    <path d="M76 178 C103 157 145 145 191 143 C180 164 160 180 135 193 L94 211 C77 217 64 198 76 178 Z" fill="#4B3022"/>
+  </g>
+  <text x="235" y="106" font-family="Arial, Helvetica, sans-serif" font-size="82" font-weight="700" letter-spacing="-3">
+    <tspan fill="#063B2B">Flora</tspan><tspan fill="#58A83D">Desk</tspan>
+  </text>
+  <text x="237" y="157" font-family="Arial, Helvetica, sans-serif" font-size="29" font-weight="400" fill="#4C5553">Gestion de Pépinière &amp; Météo Agricole</text>
+</svg>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1248 1248" role="img" aria-labelledby="title desc">
+  <title id="title">FloraDesk sprout icon</title>
+  <desc id="desc">Two green leaves growing from a brown oval of soil.</desc>
+  <g>
+    <path fill="#628F3E" d="M624 929
+      C607 795 544 655 404 530
+      C354 590 332 651 339 718
+      C348 820 430 901 524 923
+      C560 931 594 931 624 929 Z"/>
+    <path fill="#829331" d="M624 929
+      C626 795 693 652 844 530
+      C895 594 917 655 908 724
+      C896 823 818 903 723 924
+      C689 932 654 932 624 929 Z"/>
+    <ellipse cx="624" cy="974" rx="287" ry="47" fill="#92502F"/>
+  </g>
+</svg>
