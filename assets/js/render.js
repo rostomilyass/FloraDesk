@@ -5,6 +5,7 @@ export function renderPlants(plants) {
     grid.innerHTML = "";
 
     plants.forEach((p) => {
+        
         grid.innerHTML += `
             <li class="flex flex-col overflow-hidden rounded-xs border border-ink bg-paper">
                 <img src="${p.image}" alt="${p.name}" class="h-28 w-full object-cover">
