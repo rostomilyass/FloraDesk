@@ -1,6 +1,6 @@
 export function renderPlants(plants) {
     const grid = document.getElementById("plants-grid");
-    if (!grid) return;   // not on plantes.html
+    if (!grid) return;  
 
     grid.innerHTML = "";
 
@@ -16,6 +16,10 @@ export function renderPlants(plants) {
                         <span>${p.quantity} unités</span>
                         <span>${p.price} DH</span>
                     </p>
+                    <div class="mt-2 flex gap-2">
+                        <button type="button" class="min-h-11 flex-1 rounded-xs border border-ink text-sm font-semibold hover:bg-forest hover:text-paper focus-visible:outline-2 focus-visible:outline-seed">Modifier</button>
+                        <button type="button" class="min-h-11 flex-1 rounded-xs border border-alert text-sm font-semibold text-alert hover:bg-alert hover:text-white focus-visible:outline-2 focus-visible:outline-seed">Supprimer</button>
+                    </div>
                 </div>
             </li>`;
     });

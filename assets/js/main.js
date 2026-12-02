@@ -12,12 +12,21 @@ if(plants) {
 clicke()
 
 const search = document.getElementById("search")
+const category = document.getElementById("filter-category")
 
-if (search) {
-    search.addEventListener("input", () => {
-        const text = search.value.toLowerCase()
-        const result = plants.filter((p) => p.name.toLowerCase().includes(text)|| p.scientificName.toLowerCase().includes(text))
-        renderPlants(result)
-    })
+function filterPlants() {
+    const text = search.value.toLowerCase()
+    const cat = category.value
+    
+    const result = plants.filter((p) =>
+        (p.name.toLowerCase().includes(text) ||
+         p.scientificName.toLowerCase().includes(text)) &&
+        (cat === "" || p.category === cat)
+    )
+
+    renderPlants(result)
 }
+
+search.addEventListener("input", filterPlants)
+category.addEventListener("change", filterPlants)
 
