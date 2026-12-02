@@ -29,4 +29,6 @@ function filterPlants() {
 
 search.addEventListener("input", filterPlants)
 category.addEventListener("change", filterPlants)
-
+document.getElementById("filters").addEventListener("reset", () => {
+     renderPlants(plants)
+})
