@@ -25,6 +25,24 @@ export async function fetchGeocoding (ville){
     }
 }
 
+export async function meteo (ville){
+    
+    try{
+        const coordinates = await fetchGeocoding(ville);
 
+        if (!coordinates) return;
+
+        const [latitude, longitude] = coordinates;
+        const response = await fetch(
+    `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,wind_speed_10m,precipitation`
+        );
+        if(!response.ok) throw new Error(`HTTP ERROR ${response.status}`)  
+        const data = await response.json()
+        console.log(data.current)   
+        return data.current     
+    }catch (err){
+        console.error(err)
+    }
+}
 
 
