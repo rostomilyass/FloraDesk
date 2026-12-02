@@ -46,3 +46,30 @@ if (weatherTemp && weatherWind && weatherRain) {
         weatherRain.textContent = `${current.precipitation} mm`
     }
 }
+const cityForm = document.getElementById("city-form")
+const cityInput = document.getElementById("city-input")
+const weatherTemp2 = document.getElementById("weather-temp-2")
+const weatherWind2 = document.getElementById("weather-wind-2")
+const weatherRain2 = document.getElementById("weather-rain-2")
+const weatherCity2 = document.getElementById("result-city-2")
+if (weatherTemp2 && weatherWind2 && weatherRain2 && weatherCity2 && cityInput && cityForm) {
+    cityForm.addEventListener('submit',async (e)=>{
+        e.preventDefault();
+        const city = cityInput.value.trim();
+        if (!city) return;
+        weatherCity2.textContent = city;
+        const current2 = await meteo(city)
+        if (current2) {
+
+        weatherTemp2.textContent = `${current2.temperature_2m} °C`;
+        weatherWind2.textContent = `${current2.wind_speed_10m} km/h`;
+        weatherRain2.textContent = `${current2.precipitation} mm`;
+        } else {
+        weatherTemp2.textContent = "— °C";
+        weatherWind2.textContent = "— km/h";
+        weatherRain2.textContent = "— mm";
+        weatherCity2.textContent = `Ville introuvable : ${city}`;
+        }
+    });
+
+}
