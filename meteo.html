@@ -118,17 +118,11 @@
                         </datalist>
                         <p id="city-help" class="text-sm text-moss">Saisissez le nom de la ville de votre pépinière.</p>    
                      </div>
-                     <button type="submit" class="h-12 rounded-xs bg-forest px-6 font-semibold text-paper hover:bg-forest-hi focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-seed mb-6.5">
+                     <button id="btnCityMeteo" type="submit" class="h-12 rounded-xs bg-forest px-6 font-semibold text-paper hover:bg-forest-hi focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-seed mb-6.5">
                         Afficher la météo
                     </button>
                 </form>
-                 <div class="mt-5 flex flex-wrap gap-2" aria-label="Villes rapides">
-                    <button type="button" data-city="Rabat" class="city-chip min-h-11 rounded-full border border-ink px-4 text-sm font-semibold hover:bg-forest hover:text-paper focus-visible:outline-2 focus-visible:outline-seed">Rabat</button>
-                    <button type="button" data-city="Casablanca" class="city-chip min-h-11 rounded-full border border-ink px-4 text-sm font-semibold hover:bg-forest hover:text-paper focus-visible:outline-2 focus-visible:outline-seed">Casablanca</button>
-                    <button type="button" data-city="Agadir" class="city-chip min-h-11 rounded-full border border-ink px-4 text-sm font-semibold hover:bg-forest hover:text-paper focus-visible:outline-2 focus-visible:outline-seed">Agadir</button>
-                    <button type="button" data-city="Marrakech" class="city-chip min-h-11 rounded-full border border-ink px-4 text-sm font-semibold hover:bg-forest hover:text-paper focus-visible:outline-2 focus-visible:outline-seed">Marrakech</button>
-                    <button type="button" data-city="Nador" class="city-chip min-h-11 rounded-full border border-ink px-4 text-sm font-semibold hover:bg-forest hover:text-paper focus-visible:outline-2 focus-visible:outline-seed">Nador</button>
-                </div>    
+                   
             </section>
             <div id="weather-loader" hidden class="rounded-xs border border-ink p-6">
                 <p class="font-semibold">Chargement…</p>
@@ -139,18 +133,18 @@
             </div>
             <section id="weather-result" class="rounded-xs border border-ink p-6" aria-labelledby="result-title">
                 <h2 id="result-title" class="font-display text-2xl">
-                    <span id="result-city">—</span>, maintenant
+                    <span id="result-city-2">—</span>, maintenant
                 </h2>
                 <div class="mt-5 grid gap-6 sm:grid-cols-3 sm:items-center">
-                    <p id="weather-temp" class="font-display text-6xl">— °C</p>
+                    <p id="weather-temp-2" class="font-display text-5xl">— °C</p>
                     <dl class="contents">
                         <div>
                             <dt class="text-sm text-moss">Vent</dt>
-                            <dd id="weather-wind" class="text-2xl font-semibold">— km/h</dd>
+                            <dd id="weather-wind-2" class="text-2xl font-semibold">— km/h</dd>
                         </div>
                         <div>
                             <dt class="text-sm text-moss">Précipitations</dt>
-                            <dd id="weather-rain" class="text-2xl font-semibold">— mm</dd>
+                            <dd id="weather-rain-2" class="text-2xl font-semibold">— mm</dd>
                         </div>
                     </dl>
                 </div>

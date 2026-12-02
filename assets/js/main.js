@@ -11,7 +11,7 @@ if (plants) {
 
     const search = document.getElementById("search")
     const category = document.getElementById("filter-category")
-
+    const sort = document.getElementById("sort")
     function filterPlants() {
         const text = search.value.toLowerCase()
         const cat = category.value
@@ -21,16 +21,37 @@ if (plants) {
              p.scientificName.toLowerCase().includes(text)) &&
             (cat === "" || p.category === cat)
         )
-
+        switch (sort.value) {
+            case "name-asc":
+                result.sort((a, b) => a.name.localeCompare(b.name, "fr"))
+                break
+            case "name-desc":
+                result.sort((a, b) => b.name.localeCompare(a.name, "fr"))
+                break
+            case "price-asc":
+                result.sort((a, b) => a.price - b.price)
+                break
+            case "price-desc":
+                result.sort((a, b) => b.price - a.price)
+                break
+            case "quantity-asc":
+                result.sort((a, b) => a.quantity - b.quantity)
+                break
+            case "quantity-desc":
+                result.sort((a, b) => b.quantity - a.quantity)
+                break
+        }
         renderPlants(result)
     }
 
-    if (search && category) {
+    if (search && category && sort) {
         search.addEventListener("input", filterPlants)
         category.addEventListener("change", filterPlants)
+        sort.addEventListener("change", filterPlants)
         document.getElementById("filters").addEventListener("reset", () => {
             setTimeout(() => renderPlants(plants))
         })
+       
     }
 }
 const weatherTemp = document.getElementById("weather-temp")
