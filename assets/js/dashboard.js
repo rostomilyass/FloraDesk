@@ -5,7 +5,7 @@ const criticStock = document.getElementById("critical-empty");
 
 export function Updatekpis(plants){
     if (!reference || !quantite || !valeur) return
-    const totalRef = plants.length
+    const totalRef = [...plants].filter(plant=>plant.quantity>0).length
         const totalSto = plants.reduce((acc , curr) => {
             return acc + curr.quantity
         },0)

@@ -18,8 +18,8 @@ export function renderPlants(plants) {
                             <span>${p.price} DH</span>
                         </p>
                         <div class="mt-2 flex gap-2">
-                            <button type="button" class="min-h-11 flex-1 rounded-xs border border-ink text-sm font-semibold hover:bg-forest hover:text-paper focus-visible:outline-2 focus-visible:outline-seed">Modifier</button>
-                            <button type="button" class="min-h-11 flex-1 rounded-xs border border-alert text-sm font-semibold text-alert hover:bg-alert hover:text-white focus-visible:outline-2 focus-visible:outline-seed">Supprimer</button>
+                            <button type="button" data-id="${p.id}" data-action="edit" class="min-h-11 flex-1 rounded-xs border border-ink text-sm font-semibold hover:bg-forest hover:text-paper focus-visible:outline-2 focus-visible:outline-seed">Modifier</button>
+                            <button type="button" data-id="${p.id}" data-action="delete" class="min-h-11 flex-1 rounded-xs border border-alert text-sm font-semibold text-alert hover:bg-alert hover:text-white focus-visible:outline-2 focus-visible:outline-seed">Supprimer</button>
                         </div>
                     </div>
                 </li>`;
@@ -39,8 +39,8 @@ export function renderPlants(plants) {
                             <span>${p.price} DH</span>
                         </p>
                         <div class="mt-2 flex gap-2">
-                            <button type="button" class="min-h-11 flex-1 rounded-xs border border-ink text-sm font-semibold hover:bg-forest hover:text-paper focus-visible:outline-2 focus-visible:outline-seed">Modifier</button>
-                            <button type="button" class="min-h-11 flex-1 rounded-xs border border-alert text-sm font-semibold text-alert hover:bg-alert hover:text-white focus-visible:outline-2 focus-visible:outline-seed">Supprimer</button>
+                            <button type="button" data-action="edit" data-id="${p.id}" class="min-h-11 flex-1 rounded-xs border border-ink text-sm font-semibold hover:bg-forest hover:text-paper focus-visible:outline-2 focus-visible:outline-seed">Modifier</button>
+                            <button type="button" data-action="delete" data-id="${p.id}" class="min-h-11  flex-1 rounded-xs border border-alert text-sm font-semibold text-alert hover:bg-alert hover:text-white focus-visible:outline-2 focus-visible:outline-seed">Supprimer</button>
                         </div>
                     </div>
                 </li>`;
