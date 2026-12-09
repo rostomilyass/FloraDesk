@@ -138,7 +138,15 @@
                 </div>
             </section>
             <section class="rounded-xs border border-ink p-6" aria-labelledby="form-title">
-                <h2 id="form-title" class="font-display text-2xl">Ajouter une plante</h2>
+                <!-- Form header: title on the left, "+ Ajouter" button on the right (only visible in edit mode) -->
+                <div class="flex items-center justify-between gap-3">
+                    <h2 id="form-title" class="font-display text-2xl">Ajouter une plante</h2>
+                    <button id="add-mode-btn" type="button"
+                        class="hidden h-9 shrink-0 items-center gap-1.5 rounded-xs bg-seed px-3 text-sm font-semibold text-ink hover:bg-seed-dark hover:text-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-seed">
+                        <svg class="h-4 w-4" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="M12 5v14M5 12h14"/></svg>
+                        Ajouter
+                    </button>
+                </div>
 
                 <form id="plant-form" class="mt-4 flex flex-col gap-4" novalidate>
                     <input type="hidden" id="plant-id" name="id">
@@ -170,9 +178,10 @@
                     <div class="flex flex-col gap-1.5">
                         <label for="plant-exposure" class="text-sm font-semibold">Exposition</label>
                         <select id="plant-exposure" name="exposure" required class="h-11 rounded-xs border border-ink bg-paper px-3 focus-visible:outline-2 focus-visible:outline-seed">
-                            <option>Soleil</option>
+                            <option>Plein soleil</option>
                             <option>Mi-ombre</option>
                             <option>Ombre</option>
+                            <option>Lumière indirecte</option>
                         </select>
                     </div>
 
@@ -198,11 +207,10 @@
                     </div>
 
                     <button id="submit-btn" type="submit" class="h-12 rounded-xs bg-forest font-semibold text-paper hover:bg-forest-hi focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-seed">Ajouter la plante</button>
-                    <button id="cancel-edit" type="button" hidden class="h-12 rounded-xs border border-ink font-semibold hover:bg-forest hover:text-paper focus-visible:outline-2 focus-visible:outline-seed">Annuler la modification</button>
                 </form>
             </section>
         </div>    
     </main>
     <script type="module" src="assets/js/main.js"></script>
 </body>
-</html>    
+</html>
