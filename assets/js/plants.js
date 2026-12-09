@@ -53,7 +53,7 @@ function fillForm(plant) {
     document.getElementById("plant-name").value = plant.name ?? "";
     document.getElementById("plant-scientific").value = plant.scientificName ?? "";
     document.getElementById("plant-category").value = plant.category ?? "";
-    document.getElementById("plant-exposure").value = plant.exposure || "Plein soleil";
+    document.getElementById("plant-exposure").value = plant.exposition || "Plein soleil";
     document.getElementById("plant-quantity").value = plant.quantity ?? "";
     document.getElementById("plant-price").value = plant.price ?? "";
     document.getElementById("plant-image").value = plant.image ?? "";
